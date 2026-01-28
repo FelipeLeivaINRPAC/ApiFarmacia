@@ -1,0 +1,34 @@
+{
+    "response": {
+        "ok": "Operación realizada con éxito",
+        "welcome": {
+            "title": "API Visor Clínico INRPAC",
+            "description": "Bienvenido al servicio de Visor Clínico - INRPAC"
+        },
+        "errors": {
+            "auth": {
+                "unauthorized": "Sin autorización"
+            },
+            "reservations": {
+                "not_found": "Rol no encontrado",
+                "repeated": "Rol ya está registrado",
+                "pdf_generation_failed": "Error al generar el PDF de la reserva"
+            },
+            "server": {
+                "unknown": "Se ha producido un error interno",
+                "method_not_implemented": "El método no está implementado",
+                "unknown_db_engine": "No se reconoce el motor de base de datos",
+                "insuficient_params": "Parámetros insuficientes para la operación"
+            },
+            "key": {
+                "not_found": "Key no encontrada",
+                "repeated": "Key ya está registrada"
+            },
+            "my_sql": {
+                "no_configuration": "No se ha configurado correctamente MYSQL",
+                "no_connection": "No se ha logrado establecer comunicación con MYSQL",
+                "unknown": "Se ha producido un error desconocido en MYSQL"
+            }
+        }
+    }
+}
