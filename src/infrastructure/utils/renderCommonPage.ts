@@ -3,11 +3,11 @@ import path from 'path';
 
 type Content = {
   title: string;
-  message: string;
+  description: string;
   url_documentation: string;
 };
 
-export const RenderCommonPage = ({ title, message, url_documentation }: Content): string => {
+export const RenderCommonPage = ({ title, description, url_documentation }: Content): string => {
   const logoPath = path.resolve(
     'src/infrastructure/resources/img/logo.png'
   );
@@ -22,7 +22,7 @@ export const RenderCommonPage = ({ title, message, url_documentation }: Content)
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>${message}</title>
+        <title>${title}</title>
 
         <style>
             :root {
@@ -69,7 +69,7 @@ export const RenderCommonPage = ({ title, message, url_documentation }: Content)
                 background: rgba(255, 255, 255, 0.9);
                 border-radius: 18px;
                 padding: 52px 60px;
-                max-width: 600px;
+                max-width: 800px;
                 width: 92%;
                 text-align: center;
                 box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
@@ -111,8 +111,9 @@ export const RenderCommonPage = ({ title, message, url_documentation }: Content)
 
     <body>
     <div class="card">
-        <h1>${message}</h1>
-        <p>Te invitamos a ver la documentación de la ${title}</p>
+        <h1>${title}</h1>
+        <p>${description}</p>
+        <p>Te invitamos a ver la documentación de nuestro servicio ingresando a la siguiente dirección</p>
         <a href="${url_documentation}">${url_documentation}</a>
     </div>
     </body>

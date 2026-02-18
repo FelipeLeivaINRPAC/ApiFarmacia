@@ -14,28 +14,32 @@ pipeline {
         AES_IV              = credentials('aes-iv')
         AES_KEY             = credentials('aes-key')
         DOCKER_REPOSITORY   = 'authenticationserviceinrpac'
-        ENVIRONMENT         = "${env.BRANCH_NAME}"
-        IMAGE_NAME          = 'inrpac_api-visor-clinico'
-        MYSQL_HOST          = credentials('mysql_host_qa')
-        MYSQL_DB            = credentials('mysql_database_qa')
-        MYSQL_USER          = credentials('mysql_user_qa')
-        MYSQL_PWD           = credentials('mysql_password_qa')
-        URL_API_AUTHENTICATION  = 'http://10.5.150.103:30100'
-        API_KEY_AUTHENTICATION  = credentials('api_key_service_authentication_qa')
+        NAMESPACE_K3S       = 'api-authentication'
+        ENVIRONMENT         = "${BRANCH_NAME}"
+        IMAGE_NAME          = 'inrpac_api_authentication'
+        PUBLIC_KEY_JWT      = credentials('public-key-jwt')
+        PRIVATE_KEY_JWT     = credentials('private-key-jwt')
     }
 
     stages {
-
         /* ============================
          * DEV PIPELINE
          * ============================ */
-
         stage('DEV - Install dependencies') {
             when {
                 branch 'DEV'
             }
             steps {
                 sh 'npm install'
+            }
+        }
+
+        stage('DEV - Eslint') {
+            when {
+                branch 'DEV'
+            }
+            steps {
+                sh 'npm run lint'
             }
         }
 
@@ -101,39 +105,41 @@ pipeline {
             }
         }
 
-        stage('Deploy to QA (K8s)') {
+        stage('Deploy to QA (K3s)') {
             when {
                 branch 'QA'
             }
             steps {
                 withCredentials([file(
-                    credentialsId: 'Kubeconfig-VisorClinico-QA',
+                    credentialsId: 'kubeconfig-qa',
                     variable: 'KUBECONFIG'
                 )]) {
                     sh """
-                        kubectl set image deployment/api-visor-clinico-deployment \
-                          api-visor-clinico=${DOCKER_REPOSITORY}/${IMAGE_NAME}:${BRANCH_NAME}-${BUILD_NUMBER}
+                        kubectl set image deployment/api-authentication-deployment \
+                          api-authentication=${DOCKER_REPOSITORY}/${IMAGE_NAME}:${BRANCH_NAME}-${BUILD_NUMBER} \
+                          --namespace=${NAMESPACE_K3S}
                         
-                        kubectl rollout status deployment/api-visor-clinico-deployment
+                        kubectl rollout status deployment/api-authentication-deployment --namespace=${NAMESPACE_K3S}
                     """
                 }
             }
         }
 
-        stage('Deploy to PROD (K8s)') {
+        stage('Deploy to Production (K3s)') {
             when {
                 branch 'Production'
             }
             steps {
                 withCredentials([file(
-                    credentialsId: 'Kubeconfig-VisorClinico-PROD',
+                    credentialsId: 'kubeconfig-prod',
                     variable: 'KUBECONFIG'
                 )]) {
                     sh """
-                        kubectl set image deployment/api-visor-clinico-deployment \
-                          api-visor-clinico=${DOCKER_REPOSITORY}/${IMAGE_NAME}:${BRANCH_NAME}-${BUILD_NUMBER}
+                        kubectl set image deployment/api-authentication-deployment \
+                          api-authentication=${DOCKER_REPOSITORY}/${IMAGE_NAME}:${BRANCH_NAME}-${BUILD_NUMBER} \
+                          --namespace=${NAMESPACE_K3S}
                         
-                        kubectl rollout status deployment/api-visor-clinico-deployment
+                        kubectl rollout status deployment/api-authentication-deployment --namespace=${NAMESPACE_K3S}
                     """
                 }
             }

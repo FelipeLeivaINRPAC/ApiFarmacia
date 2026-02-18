@@ -1,28 +1,31 @@
 export default interface IConfig {
+    bcrypt: {
+        salt: number,
+    },
     aes: {
         algorithm: string,
         key: string,
         iv: string
     },
-    bcrypt: {
-        salt: number
-    },
-    mysql: {
+    graylog: {
         host: string,
-        database: string,
-        user: string,
-        password: string
+        port: number
     },
-    external_services: {
-        api_authentication: {
-            url: string,
-            api_key: string
-        }
-    },
+    jwt: {
+        publicKey: string,
+        privateKey: string,
+    }
     setup: {
         api_base_url: string,
-        cors_allowed_origins: string[],
+        cors_allowed_origins: string[]
+        environment: string,
         lang: string,
         port: number,
     }
+    sql_server: {
+        server: string,
+        database: string,
+        user: string,
+        password: string
+    } | null,
 }

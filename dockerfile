@@ -12,9 +12,11 @@ RUN npm run build
 FROM node:22-alpine
 WORKDIR /app
 
+# Install dependencies
 COPY package*.json ./
-RUN npm install --only=production
+RUN npm install --omit=dev --ignore-scripts
 
+# App files
 COPY --from=builder /app/dist ./src
 COPY --from=builder /app/src/infrastructure/resources/img/logo.png ./src/infrastructure/resources/img/logo.png
 

@@ -4,3 +4,5 @@ dist/
 logs
 package-lock.json
 kubernetes/
+todo.yml
+.husky
