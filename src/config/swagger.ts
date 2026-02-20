@@ -1,10 +1,10 @@
 import swaggerJSDoc from "swagger-jsdoc";
 import path from "path";
 import { Config } from "./Config.js";
-import { messages } from "./validationMessages.js";
+import { messages } from "./messages.js";
 
-const apisPath = path.join(process.cwd(), "src/server/routes/**/*.{js,ts}");
-const schemasPath = path.join(process.cwd(), "src/server/swagger/schemas/**/*.{js,ts}");
+const apisPath = path.join(process.cwd(), "src/infrastructure/http/routes/*.{js,ts}");
+const schemasPath = path.join(process.cwd(), "src/infrastructure/swagger/**/*.{js,ts}");
 
 const title = messages.response.welcome.title + ' - ' + Config.setup.environment;
 const url = '/';

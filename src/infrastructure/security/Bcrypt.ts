@@ -1,8 +1,12 @@
 import bcrypt from 'bcrypt';
-import type { IBcryptRepository } from "../../domain/repositories/IBcryptRepository.js";
 import { Config } from '../../config/Config.js';
 
-export class Bcrypt implements IBcryptRepository {
+export interface PasswordHasher {
+    hash(password: string): Promise<string>;
+    compare(password: string, hash: string): Promise<boolean>;
+}
+
+export class Bcrypt implements PasswordHasher {
     async hash(password: string): Promise<string> {
         return bcrypt.hash(password, Config.bcrypt.salt);
     }

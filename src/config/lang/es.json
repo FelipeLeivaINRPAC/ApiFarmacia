@@ -1,161 +1,43 @@
 {
-    "validatorSchema": {
-        "hash": {
-            "invalid_type": "El parámetro HASH debe ser un texto",
-            "min": "El parámetro HASH debe contener mínimo 10 caracteres",
-            "required": "El parámetro HASH es obligatorio"
+    "validation": {
+        "article": {
+            "not_found": "Artículo no encontrado"
         },
-        "rut": {
-            "required": "El parámetro RUT es obligatorio",
-            "invalid_type": "El parámetro RUT debe ser un número",
-            "integer": "El parámetro RUT debe ser un número entero",
-            "positive": "El parámetro RUT debe ser un número positivo"
+        "categoryArticle": {
+            "not_found": "Categoria de artículo no encontrada"
         },
-        "dv": {
-            "required": "El parámetro DV es obligatorio",
-            "invalid_type": "El parámetro DV debe ser un texto",
-            "length": "El parámetro DV debe tener exactamente 1 carácter"
+        "categoryWarehouse": {
+            "not_found": "Categoria de almacén no encontrada"
         },
-        "name": {
-            "required": "El parámetro name es obligatorio",
-            "invalid_type": "El parámetro name debe ser un texto",
-            "min": "El parámetro name debe contener al menos 2 caracteres"
+        "unitMeasure": {
+            "not_found": "Unidad de medida no encontrada"
         },
-        "first_lastname": {
-            "required": "El parámetro firstLastname es obligatorio",
-            "invalid_type": "El parámetro firstLastname debe ser un texto",
-            "min": "El parámetro firstLastname debe contener al menos 2 caracteres"
-        },
-        "second_lastname": {
-            "required": "El parámetro secondLastname es obligatorio",
-            "invalid_type": "El parámetro secondLastname debe ser un texto",
-            "min": "El parámetro secondLastname debe contener al menos 2 caracteres"
-        },
-        "email": {
-            "required": "El parámetro email es obligatorio",
-            "invalid_type": "El parámetro email debe ser un texto",
-            "invalid": "El parámetro email no tiene un formato válido"
-        },
-        "password": {
-            "required": "El parámetro password es obligatorio",
-            "invalid_type": "El parámetro password debe ser un texto",
-            "min": "El parámetro password debe contener al menos 6 caracteres"
-        },
-        "birthdate": {
-            "required": "El parámetro birthdate es obligatorio",
-            "invalid_type": "El parámetro birthdate debe ser un texto",
-            "invalid_format": "El parámetro birthdate debe tener un formato de fecha válido (ISO)"
-        },
-        "shared": {
-            "id": {
-                "required": "El parámetro ID es obligatorio",
-                "integer": "El parámetro ID debe ser un número entero",
-                "invalid_type": "El parámetro RUT debe ser un número",
-                "positive": "El parámetro RUT debe ser un número positivo"
-            },
-            "idRole": {
-                "required": "El parámetro ID Role es obligatorio"
-            },
-            "created_at": {
-                "format_error": "El parámetro debe ser una fecha"
-            },
-            "updated_at": {
-                "format_error": "El parámetro debe ser una fecha"
-            },
-            "name": {
-                "required": "El parámetro name es obligatorio",
-                "invalid_type": "El parámetro name debe ser un texto",
-                "min": "El parámetro name debe contener al menos 2 caracteres"
-            },
-            "description": {
-                "required": "El parámetro description es obligatorio",
-                "invalid_type": "El parámetro description debe ser un texto",
-                "min": "El parámetro description debe contener al menos 5 caracteres"
-            }
-        },
-        "permission": {
-            "code": {
-                "required": "El parámetro code es olbigatorio",
-                "min": "El parámetro code debe contener al menos 5 caracteres",
-                "invalid_type": "El parámetro code debe ser un texto"
-            },
-            "description": {
-                "required": "El parámetro description es olbigatorio",
-                "min": "El parámetro description debe contener al menos 10 caracteres",
-                "invalid_type": "El parámetro description debe ser un texto"
-            },
-            "service": {
-                "min": "El parámetro service debe contener al menos 5 caracteres",
-                "required": "El parámetro service es obligatorio"
-            }
+        "warehouse": {
+            "not_found": "Almacén no encontrado"
         }
     },
     "response": {
         "ok": "Operación realizada con éxito",
         "welcome": {
-            "description": "Bienvenido a nuestro servicio de autenticación",
-            "title": "API Autenticación INRPAC"
+            "description": "Bienvenido a nuestro servicio de farmacia",
+            "title": "API Farmacia INRPAC"
         },
         "errors": {
-            "auth": {
-                "unauthorized": "Permiso denegado",
-                "invalid_body": "Parámetros incompletos",
-                "forbidden": "Sin autorización"
-            },
-            "user": {
-                "account_disabled": "La cuenta está deshabilitada",
-                "error_create": "Se ha producido un error al crear usuario",
-                "error_update": "Se ha producido un error al actualizar el usuario",
-                "not_found": "No se ha encontrado el usuario",
-                "repeated": "El usuario ya está registrada",
-                "get_records": "Se ha producido un error al obtener la lista de usuarios"
-            },
-            "permission": {
-                "error_create": "Se ha producido un error al crear permiso",
-                "error_update": "Se ha producido un error al actualizar el permiso",
-                "not_found": "No se ha encontrado el permiso",
-                "repeated": "El permiso ya está registrado",
-                "get_records": "Se ha producido un error al obtener la lista de permisos"
-            },
-            "role": {
-                "error_create": "Se ha producido un error al crear rol",
-                "error_update": "Se ha producido un error al actualizar el rol",
-                "not_found": "No se ha encontrado el rol",
-                "repeated": "El rol ya está registrado",
-                "get_records": "Se ha producido un error al obtener la lista de roles"
-            },
-            "service": {
-                "error_create": "Se ha producido un error al crear servicio",
-                "error_update": "Se ha producido un error al actualizar servicio",
-                "not_found": "No se ha encontrado servicio",
-                "repeated": "La servicio ya está registrada",
-                "get_records": "Se ha producido un error al obtener la lista de servicios"
-            },
-            "account": {
-                "error_create": "Se ha producido un error al crear cuenta",
-                "error_update": "Se ha producido un error al actualizar cuenta",
-                "not_found": "No se ha encontrado cuenta",
-                "repeated": "La cuenta ya está registrada",
-                "get_records": "Se ha producido un error al obtener la lista de cuentas"
-            },
-            "jwt": {
-                "invalid_token": "Token incorrecto o expirado",
-                "no_data": "Parámetros insuficientes",
-                "expired": "El token ha expirado"
-            },
-            "server": {
-                "unknown": "Se ha producido un error interno",
-                "method_not_implemented": "El método no está implementado",
-                "unknown_db_engine": "No se reconoce el motor de base de datos",
-                "insuficient_params": "Parámetros insuficientes para la operación"
-            },
-            "sql_server": {
-                "no_configuration": "No se ha configurado correctamente SQL SERVER",
-                "no_connection": "No se ha logrado establecer comunicación con SQL SERVER",
-                "unknown": "Se ha producido un error desconocido en SQL SERVER"
-            },
             "aes": {
                 "wrong_decoded": "No se ha logrado decodificar correctamente el texto"
+            },
+            "auth": {
+                "forbidden": "Acceso Restringido",
+                "unauthorized": "Sin Autorización"
+            },
+            "jwt": {
+                "expired": "El token ha expirado",
+                "invalid_token": "Token incorrecto"
+            },
+            "server": {
+                "invalid_body": "Datos incorrectos",
+                "route_not_found": "Ruta no encontrada",
+                "unknown": "Se ha producido un error desconocido"
             }
         }
     }

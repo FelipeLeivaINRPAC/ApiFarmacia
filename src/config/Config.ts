@@ -8,7 +8,7 @@ const requireEnv = (name: string): string => {
   return value;
 };
 
-const ENVIRONMENT = (process.env.ENVIRONMENT ?? '').toUpperCase();
+const ENVIRONMENT = (process.env.ENVIRONMENT ?? 'DEV').toUpperCase();
 
 let ENV: 'DEV' | 'QA' | 'PROD';
 
@@ -19,8 +19,6 @@ switch (ENVIRONMENT) {
   default: throw new Error(`Invalid ENVIRONMENT value: ${ENVIRONMENT}. Must be DEV, QA, or PRODUCTION`);
 }
 
-const requireSqlServer = ENV === 'QA' || ENV === 'PROD';
-
 export const Config: IConfig = {
   aes: {
     algorithm: process.env['AES_ALGORITHM'] ?? 'aes-256-cbc',
@@ -30,25 +28,28 @@ export const Config: IConfig = {
   bcrypt: {
     salt: Number(process.env['BCRYPT_SALT'] ?? 10)
   },
+  database: {
+    engine: requireEnv('DB_ENGINE'),
+    mysql: {
+      host: process.env['DB_HOST'] ?? 'localhost',
+      database: process.env['DB_NAME'] ?? 'myDatabase',
+      password: process.env['DB_PASSWORD'] ?? '',
+      port: Number(process.env['DB_PORT'] ?? 3306),
+      user: process.env['DB_USER'] ?? 'root'
+    }
+  },
   graylog: {
     host: process.env['GRAYLOG_HOST'] ?? 'localhost',
     port: Number(process.env['GRAYLOG_PORT'] ?? 12201)
   },
   jwt: {
     publicKey: process.env['PUBLIC_KEY_JWT'] ?? '',
-    privateKey: process.env['PRIVATE_KEY_JWT'] ?? '',
   },
   setup: {
     api_base_url: process.env['API_BASE_URL'] ?? 'http://localhost',
     cors_allowed_origins: (process.env['CORS_ALLOWED_ORIGINS'] || '').split(';').map(o => o.trim()).filter(Boolean),
     environment: ENV,
+    port: Number(process.env['PORT'] ?? 3000),
     lang: (process.env['LANGUAGE'] ?? 'ES').toUpperCase(),
-    port: Number(process.env['PORT'] ?? 3000)
   },
-  sql_server: requireSqlServer ? {
-        server:   process.env['SQL_SERVER_URL']   ?? '',
-        database: process.env['SQL_SERVER_DB']    ?? '',
-        user:     process.env['SQL_SERVER_USER']  ?? '',
-        password: process.env['SQL_SERVER_PWD']   ?? ''
-    } : null
 };

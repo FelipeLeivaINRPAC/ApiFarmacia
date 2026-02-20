@@ -7,13 +7,22 @@ export default interface IConfig {
         key: string,
         iv: string
     },
+    database: {
+        engine: string,
+        mysql: {
+            host: string,
+            user: string,
+            password: string,
+            port: number,
+            database: string
+        }
+    }
     graylog: {
         host: string,
         port: number
     },
     jwt: {
         publicKey: string,
-        privateKey: string,
     }
     setup: {
         api_base_url: string,
@@ -22,10 +31,4 @@ export default interface IConfig {
         lang: string,
         port: number,
     }
-    sql_server: {
-        server: string,
-        database: string,
-        user: string,
-        password: string
-    } | null,
 }

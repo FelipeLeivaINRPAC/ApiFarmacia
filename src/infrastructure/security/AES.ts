@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 import { Config } from '../../config/Config.js';
 import { HttpError } from '../utils/httpError.js';
-import { messages } from '../../config/validationMessages.js';
+import { messages } from '../../config/messages.js';
 
 export default class AES {
   static encrypt(text: string | number): string {
