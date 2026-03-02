@@ -1,18 +1,20 @@
-import express, { type Request, type Response, type NextFunction, type ErrorRequestHandler  } from "express";
-import { responseTimeMiddleware } from "../infrastructure/http/middlewares/metrics.middleware.js";
-import { metricsRoutes } from "../infrastructure/http/routes/metrics.routes.js";
-import { buildContainer } from "./container.js";
-import swaggerUi from "swagger-ui-express";
-import { swaggerSpec } from "../config/swagger.js";
-import { AuthMiddleware } from "../infrastructure/http/middlewares/auth.middleware.js";
-import { warehouseRoutes } from "../infrastructure/http/routes/warehouse.route.js";
-import { categoryWarehouseRoutes } from "../infrastructure/http/routes/categoryWarehouse.route.js";
-import { unitMeasureRoutes } from "../infrastructure/http/routes/unitMeasure.route.js";
-import { HttpError } from "../infrastructure/utils/httpError.js";
-import { RenderCommonPage } from "../infrastructure/utils/renderCommonPage.js";
-import { messages } from "../config/messages.js";
-import { categoryArticleRoutes } from "../infrastructure/http/routes/categoryArticle.route.js";
 import { articleRoutes } from "../infrastructure/http/routes/article.route.js";
+import { AuthMiddleware } from "../infrastructure/http/middlewares/auth.middleware.js";
+import { buildContainer } from "./container.js";
+import { categoryArticleRoutes } from "../infrastructure/http/routes/categoryArticle.route.js";
+import { categoryWarehouseRoutes } from "../infrastructure/http/routes/categoryWarehouse.route.js";
+import { HttpError } from "../infrastructure/utils/httpError.js";
+import { messages } from "../config/messages.js";
+import { metricsRoutes } from "../infrastructure/http/routes/metrics.routes.js";
+import { RenderCommonPage } from "../infrastructure/utils/renderCommonPage.js";
+import { responseTimeMiddleware } from "../infrastructure/http/middlewares/metrics.middleware.js";
+import { swaggerSpec } from "../config/swagger.js";
+import { unitMeasureRoutes } from "../infrastructure/http/routes/unitMeasure.route.js";
+import { warehouseRoutes } from "../infrastructure/http/routes/warehouse.route.js";
+import express, { type Request, type Response, type NextFunction } from "express";
+import swaggerUi from "swagger-ui-express";
+import { supplyDepartmentMovementRoutes } from "../infrastructure/http/routes/supplyDepartmentMovements.route.js";
+
 
 export async function CreateApp(environment: string, urlDocumentation: string) {
   const app = express();
@@ -21,6 +23,7 @@ export async function CreateApp(environment: string, urlDocumentation: string) {
     articleController,
     categoryArticleController,
     categoryWarehouseController,
+    supplyDepartmentMovementController,
     unitMeasureController,
     warehouseController
   } = await buildContainer();
@@ -44,6 +47,7 @@ export async function CreateApp(environment: string, urlDocumentation: string) {
   app.use("/articles", articleRoutes(articleController));
   app.use("/categoryArticles", categoryArticleRoutes(categoryArticleController));
   app.use("/categoryWarehouses", categoryWarehouseRoutes(categoryWarehouseController));
+  app.use("/supplyDepartmentMovements", supplyDepartmentMovementRoutes(supplyDepartmentMovementController));
   app.use("/unitMeasures", unitMeasureRoutes(unitMeasureController));
   app.use("/warehouses", warehouseRoutes(warehouseController));
   

@@ -45,7 +45,7 @@ export const warehouseRoutes = (controller: WarehouseController) => {
    *     tags:
    *       - Warehouses
    *     summary: Get warehouse by ID
-   *     description: Returns a single categoryWarehouse by its ID
+   *     description: Returns a single warehouse by its ID
    *     security:
    *       - bearerAuth: []
    *     parameters:

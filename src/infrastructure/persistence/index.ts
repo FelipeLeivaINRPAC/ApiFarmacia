@@ -1,16 +1,17 @@
 import { Config } from "../../config/Config.js";
 import { initDatabase } from "../../application/database/initDatabase.js";
-
+import type { ArticleRepository } from "../../domain/article/ArticleRepository.js";
+import type { CategoryArticleRepository } from "../../domain/categoryArticle/CategoryArticleRepository.js";
 import type { CategoryWarehouseRepository } from "../../domain/categoryWarehouse/CategoryWarehouseRepository.js";
+import type { SupplyDepartmentMovementRepository } from "../../domain/supplyDepartmentMovements/SupplyDepartmentMovementRepository.js";
 import type { UnitMeasureRepository } from "../../domain/unitMeasure/UnitMeasureRepository.js";
 import type { WarehouseRepository } from "../../domain/warehouse/WarehouseRepository.js";
-import type { CategoryArticleRepository } from "../../domain/categoryArticle/CategoryArticleRepository.js";
-import type { ArticleRepository } from "../../domain/article/ArticleRepository.js";
 
 type RepositoryFactory = {
   articleRepository: ArticleRepository;
   categoryArticleRepository: CategoryArticleRepository;
   categoryWarehouseRepository: CategoryWarehouseRepository;
+  supplyDepartmentMovementRepository: SupplyDepartmentMovementRepository
   unitMeasureRepository: UnitMeasureRepository;
   warehouseRepository: WarehouseRepository;
 };
@@ -29,6 +30,9 @@ export async function buildRepositories(): Promise<RepositoryFactory> {
       const { CategoryWarehouseMysqlRepository } = await import(
         "./mysql/CategoryWarehouseMysqlRepository.js"
       );
+      const { SupplyDepartmentMovementsMysqlRepository } = await import(
+        "./mysql/SupplyDeparmentMovementMysqlRepository.js"
+      );
       const { UnitMeasureMysqlRepository } = await import(
         "./mysql/UnitMeasureMysqlRepository.js"
       );
@@ -40,6 +44,7 @@ export async function buildRepositories(): Promise<RepositoryFactory> {
         articleRepository: new ArticleMysqlRepository(database),
         categoryArticleRepository: new CategoryArticleMysqlRepository(database),
         categoryWarehouseRepository: new CategoryWarehouseMysqlRepository(database),
+        supplyDepartmentMovementRepository: new SupplyDepartmentMovementsMysqlRepository(database),
         unitMeasureRepository: new UnitMeasureMysqlRepository(database),
         warehouseRepository: new WarehouseMysqlRepository(database),
       };

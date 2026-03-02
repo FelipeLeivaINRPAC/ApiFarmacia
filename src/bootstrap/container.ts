@@ -13,6 +13,9 @@ import { GetCategoryArticleById } from "../application/categoryArticle/getCatego
 import { GetCategoryWarehouses } from "../application/categoryWarehouse/getCategoryWarehouses.js";
 import { GetCategoryWarehouseById } from "../application/categoryWarehouse/getCategoryWarehouseById.js";
 
+import { GetMovements } from "../application/supplyDeparmentMovements/getSupplyDepartmentMovement.js";
+import { GetMovementsById } from "../application/supplyDeparmentMovements/getSupplyDepartmentMovementById.js";
+
 import { GetUnitMeasures } from "../application/unitMeasure/getUnitMeasures.js";
 import { GetUnitMeasureById } from "../application/unitMeasure/getUnitMeasureById.js";
 
@@ -26,6 +29,7 @@ import { CategoryArticleController } from "../infrastructure/http/controllers/Ca
 import { CategoryWarehouseController } from "../infrastructure/http/controllers/CategoryWarehouseController.js";
 import { UnitMeasureController } from "../infrastructure/http/controllers/UnitMeasureController.js";
 import { WarehouseController } from "../infrastructure/http/controllers/WarehouseController.js";
+import { SupplyDepartmentMovementController } from "../infrastructure/http/controllers/SupplyDepartmentMovementController.js";
 
 export async function buildContainer() {
   const logger = new PinoLogger();
@@ -35,6 +39,7 @@ export async function buildContainer() {
     articleRepository,
     categoryArticleRepository,
     categoryWarehouseRepository,
+    supplyDepartmentMovementRepository,
     unitMeasureRepository,
     warehouseRepository,
   } = await buildRepositories();
@@ -49,6 +54,10 @@ export async function buildContainer() {
   const getCategoryArticleById = new GetCategoryArticleById(categoryArticleRepository);
 
   // Use cases - CategoryWarehouse
+  const getMovements = new GetMovements(supplyDepartmentMovementRepository);
+  const getMovementsById = new GetMovementsById(supplyDepartmentMovementRepository);
+
+    // Use cases - CategoryWarehouse
   const getCategoryWarehouses = new GetCategoryWarehouses(categoryWarehouseRepository);
   const getCategoryWarehouseById = new GetCategoryWarehouseById(categoryWarehouseRepository);
 
@@ -65,6 +74,7 @@ export async function buildContainer() {
   const articleController = new ArticleController(getArticles, getArticleById);
   const categoryArticleController = new CategoryArticleController(getCategoryArticles, getCategoryArticleById);
   const categoryWarehouseController = new CategoryWarehouseController(getCategoryWarehouses, getCategoryWarehouseById);
+  const supplyDepartmentMovementController = new SupplyDepartmentMovementController(getMovements, getMovementsById);
   const unitMeasureController = new UnitMeasureController(getUnitMeasures, getUnitMeasureById);
   const warehouseController = new WarehouseController(getWarehouses, getWarehouseById);
 
@@ -72,6 +82,7 @@ export async function buildContainer() {
     articleController,
     categoryArticleController,
     categoryWarehouseController,
+    supplyDepartmentMovementController,
     unitMeasureController,
     warehouseController,
     logger
